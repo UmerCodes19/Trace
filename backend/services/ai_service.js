@@ -5,14 +5,6 @@ dotenv.config();
 
 class AIService {
   constructor() {
-    this.apiKeys = [
-      process.env.GEMINI_API_KEY_1 || process.env.GEMINI_API_KEY || '',
-      process.env.GEMINI_API_KEY_2 || '',
-      process.env.GEMINI_API_KEY_3 || '',
-      process.env.GEMINI_API_KEY_4 || '',
-      process.env.GEMINI_API_KEY_5 || '',
-    ].filter(key => key && key !== 'YOUR_API_KEY_HERE');
-
     this.currentKeyIndex = 0;
     this.modelsToTry = [
       'gemini-2.0-flash-exp',
@@ -21,15 +13,34 @@ class AIService {
     ];
   }
 
+  getApiKeys() {
+    // Lazy-load API keys at call time instead of at module load time
+    // This ensures env vars from Vercel are available
+    return [
+      process.env.GEMINI_API_KEY_1 || process.env.GEMINI_API_KEY || '',
+      process.env.GEMINI_API_KEY_2 || '',
+      process.env.GEMINI_API_KEY_3 || '',
+      process.env.GEMINI_API_KEY_4 || '',
+      process.env.GEMINI_API_KEY_5 || '',
+    ].filter(key => key && key !== 'YOUR_API_KEY_HERE');
+  }
+
   getNextKey() {
-    if (this.apiKeys.length === 0) return null;
-    const key = this.apiKeys[this.currentKeyIndex];
-    this.currentKeyIndex = (this.currentKeyIndex + 1) % this.apiKeys.length;
+    const apiKeys = this.getApiKeys();
+    if (apiKeys.length === 0) {
+      console.error('[AIService] No API keys available! Check your environment variables.');
+      return null;
+    }
+    const key = apiKeys[this.currentKeyIndex];
+    this.currentKeyIndex = (this.currentKeyIndex + 1) % apiKeys.length;
     return key;
   }
 
   async comparePosts(newPost, candidates) {
     if (!candidates || candidates.length === 0) return [];
+
+    const apiKeys = this.getApiKeys();
+    console.log(`[AIService] Starting comparison with ${apiKeys.length} available API keys`);
 
     const prompt = `
 You are an expert matching engine for a Lost & Found application at a university.
@@ -68,7 +79,7 @@ Return a JSON array of objects strictly following this structure:
 Only return the JSON array. Do not include markdown formatting or extra text.
 `;
 
-    for (let attempt = 0; attempt < this.apiKeys.length; attempt++) {
+    for (let attempt = 0; attempt < apiKeys.length; attempt++) {
       const key = this.getNextKey();
       if (!key) break;
 
@@ -87,14 +98,16 @@ Only return the JSON array. Do not include markdown formatting or extra text.
           const text = response.text();
           
           try {
+            console.log('[AIService] AI comparison successful');
             return JSON.parse(text);
           } catch (e) {
             console.error('Failed to parse Gemini response as JSON:', text);
             continue;
           }
         } catch (error) {
-          console.error(`Attempt with key ${this.currentKeyIndex} and model ${modelName} failed:`, error.message);
+          console.error(`[AIService] Attempt ${attempt + 1} with model ${modelName} failed:`, error.message);
           if (error.message.includes('429') || error.message.includes('quota')) {
+            console.warn('[AIService] Rate limited or quota exceeded, trying next key...');
             break; // Try next key
           }
           continue; // Try next model
@@ -102,6 +115,7 @@ Only return the JSON array. Do not include markdown formatting or extra text.
       }
     }
 
+    console.error('[AIService] All API key attempts exhausted');
     return [];
   }
 }
