@@ -1,7 +1,7 @@
 # DOCUMENT 10 — API REFERENCE & DATABASE SCHEMA
 
 ## 1. Introduction
-This document serves as the complete API reference for the Trace backend and the full database schema design stored in Supabase PostgreSQL. Every endpoint, its HTTP method, authentication requirement, request body, and response format is documented.
+This document serves as the complete API reference for the Trace backend and the full database schema design stored in Supabase PostgreSQL. Every endpoint, its HTTP method, authentication requirement, request body, and response format is well documented.
 
 ---
 
