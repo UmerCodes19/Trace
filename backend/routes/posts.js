@@ -10,9 +10,11 @@ const { cache, invalidate } = require('../middleware/cache');
 // Helper matching logic delegated to proactive MatchmakerService
 async function runMatchingLogic(newPost) {
   try {
+    console.log(`[runMatchingLogic] Starting matching for post ${newPost.id}`);
     await MatchmakerService.runMatching(newPost);
+    console.log(`[runMatchingLogic] Matching completed for post ${newPost.id}`);
   } catch (err) {
-    console.error('Error running matchmaking system:', err);
+    console.error('[runMatchingLogic Error]:', err);
   }
 }
 
@@ -255,6 +257,7 @@ router.get('/:id', cache(60), async (req, res) => {
 // Create post
 router.post('/', verifyToken, async (req, res) => {
   try {
+    console.log('[Posts POST] Creating new post:', req.body.title);
     const post = req.body;
     post.userId = req.user.uid;
     post.timestamp = post.timestamp || Date.now();
@@ -267,14 +270,16 @@ router.post('/', verifyToken, async (req, res) => {
 
     if (error) throw error;
 
+    console.log('[Posts POST] Post created with ID:', data[0].id);
     // Run matching engine asynchronously
-    runMatchingLogic(data[0]).catch(e => console.error('Matching system error:', e));
+    runMatchingLogic(data[0]).catch(e => console.error('[Matching Error]:', e));
 
     // Auto-evict static post lists to maintain real-time feed integrity
     invalidate('/posts');
 
     res.status(201).json(data[0]);
   } catch (error) {
+    console.error('[Posts POST Error]:', error.message);
     res.status(500).json({ error: error.message });
   }
 });
