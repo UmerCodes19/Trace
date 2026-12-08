@@ -1,29 +1,53 @@
 <div align="center">
-  <img src="assets/launcher_source/app_logo_jade.png" alt="Trace" width="120" />
-  <h1>Trace</h1>
-  <p><strong>AI-powered Lost &amp; Found ecosystem for campus item reporting, matching, and verified handover.</strong></p>
-  <p>Flutter &middot; Express 5 &middot; Next.js 16 &middot; Supabase &middot; Firebase &middot; Gemini AI &middot; <a href="https://trace-landing-omega.vercel.app">Live Portal</a></p>
+  <img src="assets/launcher_source/app_logo_jade.png" width="120" alt="Trace Logo" />
+
+  # 🔍 Trace — Campus Lost & Found Ecosystem
+
+  **An AI-powered Lost & Found platform built for Bahria University, connecting mobile reporting, smart item matching, and QR-verified handovers.**
+
+  ![Flutter](https://img.shields.io/badge/Flutter-%E2%89%A53.11.5-0F766E?style=for-the-badge&logo=flutter&logoColor=white)
+  ![Express](https://img.shields.io/badge/Express-5.x-134E4A?style=for-the-badge&logo=express&logoColor=white)
+  ![Next.js](https://img.shields.io/badge/Next.js-16-0F172A?style=for-the-badge&logo=nextdotjs&logoColor=white)
+  ![Gemini AI](https://img.shields.io/badge/Gemini-AI_Matching-0D9488?style=for-the-badge&logo=googlegemini&logoColor=white)
+
+  <p>
+    <a href="#-what-is-trace">Overview</a> &bull;
+    <a href="#-core-pillars--features">Features</a> &bull;
+    <a href="#%EF%B8%8F-architecture--tech-stack">Architecture</a> &bull;
+    <a href="#-getting-started">Getting Started</a> &bull;
+    <a href="https://trace-landing-omega.vercel.app">Live Portal</a>
+  </p>
 </div>
 
 ---
 
-## Overview
+## 📖 What is Trace?
 
-Trace streamlines campus Lost & Found recovery across mobile, web, and Discord. Users report lost or found items in the Flutter app or web portal, an Express backend runs Gemini-assisted item matching and notifications, and item handovers are verified with generated QR codes and OTPs.
-
----
-
-## Key Features
-
-- **Cross-Platform Mobile App**: Flutter client (`lib/`) with Riverpod state management, `go_router` navigation, Firebase Authentication, and campus indoor floor maps (`assets/maps/liaquat/`).
-- **AI Item Matching**: Express backend (`backend/services/ai_service.js`, `matchmaker_service.js`) using `@google/generative-ai` to match lost and found reports.
-- **QR & OTP Handover Verification**: Generates QR codes (`qrcode`) and time-based tokens (`otplib`) with claim audit logs (`claim_logs`).
-- **Web Portal & Serverless API**: Next.js 16 web application (`website/`) with Vercel serverless Express routes.
-- **Discord Bot Integration**: Companion `discord.js` bot (`discord_bot/bot.js`) for server notifications and Lost & Found updates.
+**Trace** streamlines the recovery of lost and found items on campus. Instead of scattered WhatsApp messages or notice boards, students report lost or found belongings through a Flutter mobile app or Next.js web portal, an Express backend runs Gemini-assisted matching, and verified handovers are completed with QR codes and OTPs.
 
 ---
 
-## Architecture
+## ✨ Core Pillars & Features
+
+### 1. Cross-Platform Mobile App & Campus Maps
+- **Flutter Client (`lib/`):** Built with Riverpod state management, `go_router` navigation, Firebase Authentication, and Lottie empty-state animations.
+- **Indoor Floor Maps:** Includes campus map data (`assets/maps/liaquat/`) to pinpoint where items were lost or found.
+
+### 2. Smart AI Item Matching
+- **Gemini-Powered Matchmaker:** `backend/services/ai_service.js` and `matchmaker_service.js` use `@google/generative-ai` to compare lost and found item descriptions and surface likely matches.
+- **Media Storage:** Item photos are uploaded and served through Cloudinary.
+
+### 3. Secure QR & OTP Handovers
+- **Verified Recovery:** Generates QR codes (`qrcode`) and one-time tokens (`otplib`) for in-person item returns.
+- **Claim Audit Trail:** Tracks claim requests and handover logs via `claims` and `claim_logs` routes backed by Supabase.
+
+### 4. Web Portal & Discord Bot
+- **Web Portal (`website/`):** Next.js 16 + React 19 product portal with GSAP/Lenis animations and Vercel serverless Express routes.
+- **Discord Integration (`discord_bot/`):** Companion `discord.js` v14 bot for server notifications and Lost & Found updates.
+
+---
+
+## 🏗️ Architecture & Tech Stack
 
 ```mermaid
 flowchart LR
@@ -55,11 +79,16 @@ flowchart LR
     Routes --> Cloudy
 ```
 
-### Repository Structure
+### Tech Stack
+- **Mobile:** Flutter (Dart `^3.11.5`), Riverpod, `go_router`, Dio, Firebase Core & Auth
+- **Backend:** Node.js, Express 5, Supabase, Firebase Admin, Cloudinary, `@google/generative-ai`, `otplib`, `qrcode`
+- **Web Portal:** Next.js 16, React 19, Tailwind CSS v4, GSAP, Framer Motion, Lenis
+- **Discord Bot:** `discord.js` v14, Axios
 
+### Repository Structure
 ```text
 Trace/
-├── lib/                    # Flutter mobile application (Riverpod, go_router, Firebase Auth)
+├── lib/                    # Flutter mobile application
 ├── assets/                 # App logos, Lottie animations, and campus floor maps
 ├── backend/                # Express 5 REST API, Gemini matching, QR/OTP verification, Dockerfile
 ├── website/                # Next.js 16 web portal and Vercel serverless API
@@ -69,26 +98,13 @@ Trace/
 
 ---
 
-## Tech Stack
-
-| Component | Technologies |
-| :--- | :--- |
-| **Mobile** | Flutter (Dart `^3.11.5`), Riverpod, `go_router`, Dio, Firebase Core & Auth |
-| **Backend** | Node.js, Express 5, Supabase, Firebase Admin, Cloudinary, `@google/generative-ai`, `otplib`, `qrcode` |
-| **Web Portal** | Next.js 16, React 19, Tailwind CSS v4, GSAP, Framer Motion, Lenis |
-| **Bot** | `discord.js` v14, Axios |
-
----
-
-## Getting Started
+## 🚀 Getting Started
 
 ### Prerequisites
-
-- **Flutter SDK** (Dart `^3.11.5`)
-- **Node.js** (v18+ for `backend/`, `website/`, and `discord_bot/`)
+- [Flutter SDK](https://docs.flutter.dev/get-started/install) (`^3.11.5`)
+- [Node.js](https://nodejs.org/) (v18+ for `backend/`, `website/`, and `discord_bot/`)
 
 ### 1. Mobile App (Flutter)
-
 ```bash
 git clone https://github.com/UmerCodes19/Trace.git
 cd Trace
@@ -97,27 +113,21 @@ flutter run
 ```
 
 ### 2. Backend API (`backend/`)
-
 ```bash
 cd backend
 npm install
 cp .env.example .env
 ```
-
-Configure `PORT`, `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, and `CLOUDINARY_API_SECRET` in `backend/.env` (see [backend/.env.example](backend/.env.example)), then run:
-
+Configure `PORT`, `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, and `CLOUDINARY_API_SECRET` in `backend/.env` (see [backend/.env.example](backend/.env.example)), then start the server:
 ```bash
 node index.js
 ```
-
 To run the matching check script:
-
 ```bash
 npm run test:match
 ```
 
 ### 3. Web Portal (`website/`)
-
 ```bash
 cd website
 npm install
@@ -125,7 +135,6 @@ npm run dev
 ```
 
 ### 4. Discord Bot (`discord_bot/`)
-
 ```bash
 cd discord_bot
 npm install
