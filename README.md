@@ -25,6 +25,10 @@
 
 Trace replaces scattered Lost & Found group chats with a unified platform across mobile, web, and Discord. Students submit lost or found reports with photos and campus locations, an Express API runs Gemini-assisted matching, and in-person returns are confirmed through QR codes and one-time tokens.
 
+<div align="center">
+  <img src="docs/assets/trace-preview.png" alt="Trace App Preview" width="800" />
+</div>
+
 ---
 
 ## Platform Capabilities
